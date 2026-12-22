@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1b33" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Champions 抽籤" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>Pokémon Champions 隨機隊伍產生器｜Beta2.03</title>
+  <meta name="description" content="隨機選出 1～6 隻《Pokémon Champions》收錄寶可夢，包含地區型態、對戰相關型態與世代篩選，並支援特殊規則（特性、持有物與招式隨機抽選）。" />
+  <meta property="og:title" content="Pokémon Champions 隨機隊伍抽籤" />
+  <meta property="og:description" content="一鍵抽選 1～6 隻《Pokémon Champions》娛樂向對戰隊伍，連動台灣寶可夢官方圖鑑與 Champions 道具列表。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f1b33'/%3E%3Cpath d='M8 32a24 24 0 0 1 48 0Z' fill='%23e3350d'/%3E%3Cpath d='M8 32a24 24 0 0 0 48 0Z' fill='%23ffffff'/%3E%3Crect x='6' y='29' width='52' height='6' fill='%230f1b33'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%230f1b33'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f5b700'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stadium-bg" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#draw" data-nav="draw">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34">
+            <circle cx="20" cy="20" r="19" fill="#0f1b33" />
+            <path d="M4 20a16 16 0 0 1 32 0Z" fill="#e3350d" />
+            <path d="M4 20a16 16 0 0 0 32 0Z" fill="#ffffff" />
+            <rect x="2.5" y="18" width="35" height="4" fill="#0f1b33" />
+            <circle cx="20" cy="20" r="6.8" fill="#0f1b33" />
+            <circle cx="20" cy="20" r="4" fill="#f5b700" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Pokémon Champions</span>
+          <span class="brand-sub">隨機隊伍產生器</span>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="主選單">
+        <button class="nav-tab active" data-tab="draw" type="button">一般抽選</button>
+        <button class="nav-tab" data-tab="special" type="button">特殊規則抽選</button>
+        <button class="nav-tab" data-tab="history" type="button">抽籤紀錄 <span class="nav-badge" id="historyCount">0</span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="sync-pill" id="syncBtn" type="button" title="同步台灣寶可夢官網圖鑑與 Champions 道具列表">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncLabel">同步資料</span>
+        </button>
+        <button class="icon-btn" id="sideMenuBtn" type="button" aria-label="開啟側邊選單" title="側邊選單">☰</button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切換深淺色主題" title="切換深淺色主題">
+          <svg id="themeIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="side-menu-backdrop" id="sideMenuBackdrop"></div>
+  <aside class="side-menu" id="sideMenu" aria-label="網站側邊選單">
+    <div class="side-menu-head">
+      <strong>網站選單</strong>
+      <button class="icon-btn" id="sideMenuClose" type="button" aria-label="關閉選單">×</button>
+    </div>
+    <a class="side-menu-link" href="https://x.com/shiotasakuna" target="_blank" rel="noopener noreferrer"><svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>提問・回饋・錯誤回報 ↗</a>
+    <button class="side-menu-link" id="versionHistoryBtn" type="button">版本更新紀錄</button>
+    <button class="side-menu-link" id="aboutDeveloperBtn" type="button">關於網站開發者</button>
+  </aside>
+  <div class="modal-backdrop hidden" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="modal-card about-modal-card">
+      <button class="modal-close" id="historyModalClose" type="button" aria-label="關閉">×</button>
+      <h2 id="historyModalTitle">版本更新紀錄</h2>
+      <div class="about-content" id="historyContent">正在載入內容…</div>
+    </div>
+  </div>
+  <div class="modal-backdrop hidden" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="modal-card about-modal-card">
+      <button class="modal-close" id="aboutModalClose" type="button" aria-label="關閉">×</button>
+      <h2 id="aboutModalTitle">開發者：老田／潮田サクナ</h2>
+      <div class="about-content" id="aboutContent">正在載入內容…</div>
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <!-- Top Notice Banner (Requirement 5) -->
+    <div class="notice-banner" role="note">
+      此網站僅為「<strong>娛樂向對戰</strong>」開發，如需強力陣容請參閱其他網站，謝謝您！
+    </div>
+
+    <!-- TAB 1: DRAW -->
+    <section id="tab-draw" class="tab-panel active">
+      <!-- Control Panel -->
+      <div class="control-card">
+        <div class="control-top">
+          <div class="count-group">
+            <span class="control-label">抽出數量：固定 6 隻・必定不重複</span>
+          </div>
+
+          <div class="draw-cta-group">
+            <div class="pool-info" id="poolInfo">載入圖鑑資料中…</div>
+              <button type="button" class="btn-primary" id="drawBtn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="4"/>
+                <circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/>
+                <circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/>
+                <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>
+                <circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/>
+                <circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>隨機抽選隊伍</span>
+            </button>
+            <button type="button" class="btn-ghost" id="resetResultBtn">重置抽選結果</button>
+          </div>
+        </div>
+
+        <div class="filter-head">
+          <h3 class="filter-title">篩選條件</h3>
+          <button type="button" class="btn-ghost btn-reset" id="resetFilterBtn">重置篩選條件</button>
+        </div>
+        <p class="filter-desc">依「特殊寶可夢、超級進化、屬性、世代、規則」縮小抽籤池，條件會同時生效。<span id="filterSummary"></span></p>
+
+        <!-- Team filters: special Pokémon, Mega Evolution, type, generation, regulation -->
+        <div class="options-row">
+          <label class="chip-toggle">
+            <input type="checkbox" id="optMega" />
+            <span class="chip-box">至少一隻可超級進化</span>
+          </label>
+          <label class="chip-toggle">
+            <input type="checkbox" id="optLegendary" checked />
+            <span class="chip-box">含特殊的寶可夢</span>
+          </label>
+
+          <select id="optType" class="type-select" aria-label="屬性篩選">
+            <option value="">所有屬性</option>
+          </select>
+
+          <select id="optGen" class="type-select" aria-label="世代篩選">
+            <option value="">所有世代</option>
+            <option value="1">第一世代</option>
+            <option value="2">第二世代</option>
+            <option value="3">第三世代</option>
+            <option value="4">第四世代</option>
+            <option value="5">第五世代</option>
+            <option value="6">第六世代</option>
+            <option value="7">第七世代</option>
+            <option value="8">第八世代（含傳說 阿爾宙斯＆洗翠的樣子）</option>
+            <option value="9">第九世代</option>
+          </select>
+
+          <label class="rule-select-wrap">
+            <span class="rule-label">規則</span>
+            <select id="optRule" class="type-select" aria-label="對戰規則（Regulation）">
+              <option value="">無指定</option>
+              <option value="M-A">M-A</option>
+              <option value="M-B">M-B</option>
+              <option value="M-C">M-C</option>
+              <option value="M-D">M-D</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Special-rule only options (shown on the 特殊規則抽選 page) -->
+        <div class="options-row special-options hidden" id="specialOptions">
+          <label class="chip-toggle special-toggle">
+            <input type="checkbox" id="optItemNormal" checked />
+            <span class="chip-box special-box">
+              <span class="chip-dot chip-special"></span>
+              隨機道具（一般模式）
+            </span>
+          </label>
+          <label class="chip-toggle special-toggle">
+            <input type="checkbox" id="optItem" />
+            <span class="chip-box special-box">
+              <span class="chip-dot chip-special"></span>
+              隨機道具（混沌模式）
+            </span>
+          </label>
+          <label class="chip-toggle special-toggle">
+            <input type="checkbox" id="optAbility" checked />
+            <span class="chip-box special-box">
+              <span class="chip-dot chip-special"></span>
+              隨機特性
+            </span>
+          </label>
+          <label class="chip-toggle special-toggle">
+            <input type="checkbox" id="optMove" />
+            <span class="chip-box special-box">
+              <span class="chip-dot chip-special"></span>
+              隨機招式
+            </span>
+          </label>
+        </div>
+        
+
+        <!-- Special rule hint -->
+        <div class="special-note hidden" id="specialNote" aria-live="polite">
+          <p class="special-help hidden" id="itemNormalNote"><strong>隨機道具（一般模式）</strong>：可超級進化的寶可夢只會抽到自己的進化石或一般持有物；不可超級進化的寶可夢不會抽到進化石。隊伍中的持有物不會重複。</p>
+          <p class="special-help hidden" id="itemChaosNote"><strong>隨機道具（混沌模式）</strong>：任何寶可夢都可能抽到任何進化石或一般持有物，包含非自身專屬的進化石。隊伍中的持有物不會重複。</p>
+          <p class="special-help hidden" id="abilityNote"><strong>隨機特性</strong>：依照該寶可夢可用的特性清單，隨機抽選一項特性。</p>
+          <p class="special-help hidden" id="moveNote"><strong>隨機招式</strong>：依該寶可夢在《Pokémon Champions》可學會的招式隨機指定 1～4 招（百變怪固定為「變身」）；4 招時至少包含 1 個物理或特殊攻擊招式，並依招式屬性顯示顏色；會排除遊戲已禁用的招式。※招式載入可能較慢，請耐心等候※</p>
+          <p class="special-help hidden" id="specialEmptyNote">請選擇上方任一抽選項目，以查看對應說明。</p>
+        </div>
+
+        <!-- Subtle Data Source Status Bar -->
+        <div class="source-strip">
+          <span id="sourceStatus">資料來源：台灣寶可夢官方圖鑑・Serebii Champions 招式表・神奇寶貝百科道具列表</span>
+          <span class="source-tip">按 <kbd>Space</kbd> 快速重抽</span>
+        </div>
+      </div>
+
+      <!-- Toolbar shown when team exists -->
+      <div class="team-toolbar hidden" id="teamToolbar">
+        <div class="toolbar-left">
+          <h2 class="section-title">抽選結果</h2>
+        </div>
+        <div class="toolbar-right">
+          <button type="button" class="btn-ghost" id="unlockAllBtn">全部解鎖</button>
+          <button type="button" class="btn-secondary" id="copyBtn">複製隊伍文字</button>
+        </div>
+      </div>
+
+      <!-- Team Results Grid -->
+      <div class="team-grid" id="teamGrid" aria-live="polite">
+        <div class="empty-stage">
+          <div class="empty-ball" aria-hidden="true"></div>
+          <h3>準備好抽選你的《Pokémon Champions》隊伍了嗎？</h3>
+          <p>將會隨機抽出 6 隻寶可夢作為你的隊伍成員，可搭配世代、規則篩選。或切換到「特殊規則抽選」體驗更刺激的對戰吧！</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TAB 2: HISTORY -->
+    <section id="tab-history" class="tab-panel">
+      <div class="team-toolbar">
+        <h2 class="section-title">抽籤紀錄 <span class="count-pill" id="historyPill">0</span></h2>
+        <button type="button" class="btn-ghost" id="clearHistoryBtn">清空紀錄</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer (Requirement 6) -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-credits">
+        <span>網頁製作：老田／潮田サクナ</span>
+        <span>製作輔助工具：Antigravity CLI、ChatGPT、Claude、Gemini</span>
+        <span>版本：Beta2.03</span>
+      </div>
+      <div class="footer-sources">
+        資料來源：
+        <a href="https://tw.portal-pokemon.com/play/pokedex/" target="_blank" rel="noopener noreferrer">台灣寶可夢官方網站・寶可夢圖鑑 ↗</a>
+        ・屬性名稱：<a href="https://tw.portal-pokemon.com/game/type-chart/" target="_blank" rel="noopener noreferrer">台灣寶可夢官方網站・屬性相剋表 ↗</a>
+        ・寶可夢 HOME 圖片：<a href="https://github.com/PokeAPI/sprites" target="_blank" rel="noopener noreferrer">PokeAPI Sprites ↗</a> ・地區型態 HOME 圖片：<a href="https://pokemondatabase.com/" target="_blank" rel="noopener noreferrer">Pokémon Database ↗</a>
+        ・寶可夢收錄名單及招式學習資料：<a href="https://www.serebii.net/pokemonchampions/pokemon.shtml" target="_blank" rel="noopener noreferrer">Serebii Pokémon Champions Pokédex ↗</a>
+        ・招式詳細資料：<a href="https://www.serebii.net/attackdex-champions/" target="_blank" rel="noopener noreferrer">Serebii Pokémon Champions AttackDex ↗</a>
+        ・繁體中文招式名稱對照：<a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">PokéAPI zh-Hant 遊戲語系資料 ↗</a>
+        ・持有物資料：<a href="https://www.serebii.net/pokemonchampions/items.shtml" target="_blank" rel="noopener noreferrer">Serebii Pokémon Champions Items ↗</a>
+        ・道具中文名稱及資料：<a href="https://wiki.52poke.com/zh-hant/%E9%81%93%E5%85%B7%E5%88%97%E8%A1%A8%EF%BC%88Champions%EF%BC%89" target="_blank" rel="noopener noreferrer">神奇寶貝百科《Champions》道具列表 ↗</a>
+      </div>
+      <div class="footer-note">
+        本網站為非官方粉絲輔助工具；寶可夢角色、名稱與圖像等智慧財產權皆歸任天堂、Creatures Inc.、GAME FREAK inc. 及 The Pokémon Company 所有。
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
