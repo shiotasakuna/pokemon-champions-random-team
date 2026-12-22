@@ -1,0 +1,62 @@
+(Update date: 2026-12-23; This is an AI translation so the content may not be 100% accurate.)
+
+■ Ver.1.0.2
+◎Adjusted Pokémon form descriptions; removed the description under Aegislash (Shield Forme) and redundant form suffixes after Japanese and English Pokémon names.
+◎Added Japanese and English translations for Pokémon form descriptions, type names, moves, and abilities.
+◎Updated the move-result appearance in Special Rules Draw to match Draw History.
+◎Added editable Japanese and English text files for Version History and About the Developer.
+◎Centered the GitHub icon in the footer.
+
+■ Ver.1.0.1
+◎Official release.
+◎Fixed missing held-item images caused by the absence of an item-image proxy on Cloudflare Pages.
+◎Added about-icon.png to the About the Developer window.
+◎Repositioned the draw, reset buttons.
+◎Added platform selection for team sharing; shared text includes Pokémon names and the website URL.
+◎Renamed Draw Records to Draw History; highlighted Special Rules in red and added held-item images and move-type colors.
+◎Removed held-item effect tooltips.
+◎Added an under-development notice, Traditional Chinese/Japanese/English interface switching, and a GitHub icon.
+
+■ Beta2.03
+◎Reviewed Pokémon with battle-relevant gender, form, and regional differences, and fixed cases where a form could receive moves it cannot use.
+
+■ Beta2.02
+◎Changed Random Moves to a toggle; each Pokémon receives 1–4 random moves (except Ditto).
+◎A set of four moves includes at least one physical or special attack.
+◎Fixed cases where Rotom forms could receive moves exclusive to other forms.
+◎Fixed occasional move-data loading failures and insufficient move pools.
+
+■ Beta2.01
+◎Bug fixes.
+
+■ Beta2.0
+◎Added Random Move selection to Special Rules Draw, with colors based on move type.
+
+■ Beta1.07
+◎Added Version History to the side menu.
+◎Updated images for selected regional forms, genders, and forms.
+
+■ Beta1.06
+◎Adjusted the positions of draw-result buttons.
+◎Added the At Least One Pokémon That Can Mega Evolve filter.
+◎Updated selected Pokémon images and the draw pool.
+◎Renamed Include Legendary Pokémon to Include Special Pokémon.
+
+■ Beta1.05
+◎Changed Pokémon images to their corresponding Pokémon HOME artwork.
+◎Added held-item images to Random Held Item results.
+◎Adjusted selected labels and the Latest Season Addition label.
+
+■ Beta1.04
+◎Renamed the Draw Desk page to Standard Draw and separated Special Rules Draw into its own page.
+◎Added Random Held Items (Standard/Chaos), Random Ability, and Regulation filters.
+◎Adjusted the draw pool, special-Pokémon labels, and Pokédex interactions.
+◎Changed Pokémon images to images from the official Pokémon Pokédex.
+◎Added Reset Filters and Reset Results buttons.
+
+■ Beta1.01
+◎Added the Generation filter.
+◎Added Random Held Items and Abilities to the Draw Desk page.
+
+■ Beta1.0
+◎Website launched.

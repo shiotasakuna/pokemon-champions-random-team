@@ -1,0 +1,11 @@
+{
+  "name": "Pokémon Champions 隨機隊伍抽籤",
+  "short_name": "Champions 抽籤",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1b33",
+  "theme_color": "#0f1b33",
+  "lang": "zh-Hant-TW",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
