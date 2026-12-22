@@ -747,7 +747,7 @@
     "洛托姆的樣子": { ja: "ロトムのすがた", en: "Rotom Form" },
     "加熱洛托姆": { ja: "ヒートロトム", en: "Heat Rotom" }, "清洗洛托姆": { ja: "ウォッシュロトム", en: "Wash Rotom" },
     "結冰洛托姆": { ja: "フロストロトム", en: "Frost Rotom" }, "旋轉洛托姆": { ja: "スピンロトム", en: "Fan Rotom" }, "切割洛托姆": { ja: "カットロトム", en: "Mow Rotom" },
-    "牽絆變身": { ja: "サトシゲッコウガ", en: "Ash-Greninja" }, "永恆之花": { ja: "えいえんのはな", en: "Eternal Flower" },
+    "牽絆變身": { ja: "きずなへんげ", en: "Battle Bond" }, "永恆之花": { ja: "えいえんのはな", en: "Eternal Flower" },
     "中顆種": { ja: "ちゅうサイズ", en: "Average Size" }, "小顆種": { ja: "ちいさいサイズ", en: "Small Size" }, "大顆種": { ja: "おおきいサイズ", en: "Large Size" }, "巨顆種": { ja: "とくだいサイズ", en: "Super Size" },
     "白晝的樣子": { ja: "まひるのすがた", en: "Midday Form" }, "黑夜的樣子": { ja: "まよなかのすがた", en: "Midnight Form" }, "黃昏的樣子": { ja: "たそがれのすがた", en: "Dusk Form" },
     "化形的樣子": { ja: "ばけたすがた", en: "Disguised Form" }, "高調的樣子": { ja: "ハイなすがた", en: "Amped Form" }, "低調的樣子": { ja: "ローなすがた", en: "Low Key Form" },
