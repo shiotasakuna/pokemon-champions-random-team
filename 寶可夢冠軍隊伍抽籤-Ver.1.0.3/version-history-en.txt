@@ -1,0 +1,81 @@
+(Update date: 2026-12-23; This is an AI translation so the content may not be 100% accurate.)
+
+■ Ver.1.0.3
+◎Fixed a bug that prevented Farfetch'd, Sirfetch'd, Mr. Mime, and Mr. Rime from being selected in the Random Moves draw under Special Rules.
+◎Removed the descriptions displayed below Polteageist, Sinistcha, and Palafin.
+◎Adjusted text layout and translations throughout the website.
+◎Fixed UI issues when viewing the website on mobile devices.
+
+■ Ver.1.0.2
+◎Adjusted Pokémon form descriptions; removed the description under Aegislash (Shield Forme) and redundant form suffixes after Japanese and English Pokémon names.
+◎Added Japanese and English translations for Pokémon form descriptions, type names, moves, and abilities.
+◎Updated the move-result appearance in Special Rules Draw to match Draw History.
+◎Added editable Japanese and English text files for Version History and About the Developer.
+◎Centered the GitHub icon in the footer.
+
+■ Ver.1.0.1
+◎Official release.
+◎Fixed missing held-item images caused by the absence of an item-image proxy on Cloudflare Pages.
+◎Added about-icon.png to the About the Developer window.
+◎Repositioned the draw, reset buttons.
+◎Added platform selection for team sharing; shared text includes Pokémon names and the website URL.
+◎Renamed Draw Records to Draw History; highlighted Special Rules in red and added held-item images and move-type colors.
+◎Removed held-item effect tooltips.
+◎Added an under-development notice, Traditional Chinese/Japanese/English interface switching, and a GitHub icon.
+
+■ Beta2.03
+◎ Reviewed and adjusted Pokémon whose gender, form, or regional form results in actual differences in battle. Also fixed an issue in which Pokémon with different forms could be assigned moves that their respective forms cannot learn when using the "Random Moves" feature under "Special Rule Selection." (Example: Lycanroc (Midday Form) being assigned Thunder Punch, a move that can only be learned by Lycanroc (Midnight Form).)
+
+■ Beta2.02
+◎ Changed "Random Moves" under "Special Rule Selection" into a toggle-based "Random Moves" feature. When enabled, each Pokémon is randomly assigned 1–4 moves. (Ditto is excluded.)
+◎ When 4 moves are assigned, at least one must be a physical or special attack move.
+◎ Fixed an issue in which different Rotom forms could be assigned moves that their respective forms cannot learn. (Example: Heat Rotom being assigned Hydro Pump, a move that can be used by Wash Rotom.)
+◎ Fixed issues where move data could not be retrieved or the number of available moves was insufficient under certain circumstances.
+
+■ Beta2.01
+◎ Bug fixes.
+
+■ Beta2.0
+◎ Added the "Random Moves" feature (dropdown menu) to "Special Rule Selection." Selected moves are displayed with background colors corresponding to their types.
+
+■ Beta1.07
+◎ Renamed "Questions & Feedback" in the sidebar to "Questions, Feedback & Bug Reports" and added an X (formerly Twitter) icon.
+◎ Added "Version Update History" to the sidebar.
+◎ Pokémon with regional forms now use their corresponding Pokémon HOME images (e.g., Alolan Raichu, Galarian Slowbro, Hisuian Samurott, Paldean Tauros, etc.).
+◎ Certain Pokémon now use Pokémon HOME images corresponding to their gender or form (e.g., Squawkabilly, Tatsugiri, Rotom, etc.).
+
+■ Beta1.06
+◎ Adjusted the position of the draw result buttons.
+◎ Added the "At least one Pokémon capable of Mega Evolution" filter option.
+◎ Changed Flabébé (Eternal Flower) to use its corresponding Pokémon HOME image instead of the Pokémon HOME image for Flabébé (Red Flower).
+◎ Added Gourgeist (Small Size), Gourgeist (Large Size), and Gourgeist (Super Size) to the selection pool, and added a description for Gourgeist (Average Size). (Due to differences in base stats.)
+◎ Renamed the "Include Legendary Pokémon" filter option to "Include Special Pokémon."
+◎ Renamed the "(Semi-)Restricted Legendary" label to "Special Pokémon."
+◎ Removed the "Newly Added in the Latest Season" label from regular Greninja, which had been affected by the addition of Greninja (Battle Bond) in Beta1.04.
+
+■ Beta1.05
+◎ Changed Pokémon images to their corresponding Pokémon HOME images.
+◎ Added item images to the draw results when using "Random Items" under "Special Rule Selection."
+◎ Removed certain labels.
+◎ Renamed the "NEW" label for Pokémon added under M-D Rules to "Newly Added in the Latest Season."
+
+■ Beta1.04
+◎ Renamed the "Draw Station" page to "Standard Selection."
+◎ Separated the "Random Items & Abilities" option from the "Standard Selection" page and renamed it "Special Rule Selection."
+◎ Added the following features to "Special Rule Selection": "Random Items (Standard Mode)," "Random Items (Chaos Mode)," and "Random Abilities."
+◎ Added the "Rules" filter option.
+◎ Added Greninja (Battle Bond) to the selection pool and classified it as a Legendary Pokémon.
+◎ Adjusted the appearance rules for regular Greninja and Greninja (Battle Bond).
+◎ Added the "(Semi-)Restricted Legendary" label to the upper-right corner of Legendary Pokémon.
+◎ Removed Maushold (Family of Three) from the selection pool and removed the description for Maushold (Family of Four). (As there are no actual differences in their abilities.)
+◎ Removed the Pokédex interaction feature from selected Pokémon in the draw results.
+◎ Removed the "Pokédex" page.
+◎ Changed Pokémon images to use images from the official "Pokémon Pokédex" website.
+◎ Added the "Reset Filters" and "Reset Draw Results" buttons.
+
+■ Beta1.01
+◎ Added the "Generation" filter option.
+◎ Added the "Random Items & Abilities" option to the "Draw Station" page.
+
+■ Beta1.0
+◎ Website launched.

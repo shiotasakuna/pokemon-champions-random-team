@@ -1,0 +1,23 @@
+﻿[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/pokedex"
+  to = "/.netlify/functions/pokedex"
+  status = 200
+
+[[redirects]]
+  from = "/api/items"
+  to = "/.netlify/functions/items"
+  status = 200
+
+[[redirects]]
+  from = "/api/zukan-image"
+  to = "/.netlify/functions/zukan-image"
+  status = 200
+
+[[redirects]]
+  from = "/api/champions-moves"
+  to = "/.netlify/functions/champions-moves"
+  status = 200
