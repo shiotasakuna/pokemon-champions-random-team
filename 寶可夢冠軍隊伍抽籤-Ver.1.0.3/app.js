@@ -175,7 +175,7 @@
     if (moveCache.has(entry.key)) return moveCache.get(entry.key);
     const task = (async () => {
       // v：更新版本時換新數字，避免讀到舊版快取的（不完整）招式資料
-      const params = new URLSearchParams({ pokemon: entry.en_name || "", v: "1.0.3" });
+      const params = new URLSearchParams({ pokemon: entry.en_name || "", v: "1.0.3b" });
       let lastError;
       // 網路或來源網站偶爾失敗時自動重試，避免因此少抽招式
       for (let attempt = 0; attempt < 3; attempt++) {
@@ -570,6 +570,7 @@
     return {
       name: picked.name,
       en: picked.en || "",
+      ja: picked.ja || "",
       category: picked.category,
       category_name: picked.category_name,
       desc: picked.desc || "",
@@ -762,7 +763,7 @@
     return names?.[language] || entry.name;
   }
   function localizedPokemonDescription(entry) {
-    if (!entry || (entry.name === "堅盾劍怪" && entry.sub_name === "盾牌形態") || (entry.name === "一家鼠" && entry.sub_name === "四隻家庭")) return "";
+    if (!entry || ["0855", "0964", "1013"].includes(String(entry.zukan_id)) || (entry.name === "堅盾劍怪" && entry.sub_name === "盾牌形態") || (entry.name === "一家鼠" && entry.sub_name === "四隻家庭")) return "";
     const lang = localStorage.getItem("pc_drafter_language") || "zh";
     if (lang === "zh") return entry.sub_name || "";
     return FORM_LABELS[entry.sub_name]?.[lang] || "";
@@ -860,11 +861,12 @@
     const lang = localStorage.getItem("pc_drafter_language") || "zh";
     return lang === "zh" ? (move.name || move.englishName || "") : (move[lang] || move.englishName || move.name || "");
   }
+  // 內建資料的譯名對照：抽選結果與舊履歷即使缺少 ja／en 也能翻譯
+  const itemNameDict = new Map();
   function localizedItemName(item) {
     const language = localStorage.getItem("pc_drafter_language") || "zh";
-    if (language === "ja") return item?.ja || item?.name || "";
-    if (language === "en") return item?.en || item?.name || "";
-    return item?.name || "";
+    if (language === "zh") return item?.name || "";
+    return itemNameDict.get(item?.name)?.[language] || item?.[language] || item?.name || "";
   }
 
   function serebiiItemImage(item) {
@@ -1661,6 +1663,7 @@
       state.entries = dexData.entries || [];
       state.entryMap = new Map(state.entries.map((e) => [e.key, e]));
 
+      [...(itemsData.battle_items || []), ...(itemsData.mega_stones || [])].forEach((it) => itemNameDict.set(it.name, it));
       state.itemsMeta = itemsData.meta;
       state.battleItems = itemsData.battle_items || [];
       state.megaStones = itemsData.mega_stones || [];

@@ -1,4 +1,4 @@
-(Update date: 2026-12-23; This is an AI translation so the content may not be 100% accurate.)
+(Update date: 2026-12-24; This is an AI translation so the content may not be 100% accurate.)
 
 ■ Ver.1.0.3
 ◎Fixed a bug that prevented Farfetch'd, Sirfetch'd, Mr. Mime, and Mr. Rime from being selected in the Random Moves draw under Special Rules.

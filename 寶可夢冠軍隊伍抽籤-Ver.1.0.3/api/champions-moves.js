@@ -138,8 +138,8 @@ function extractMoves(html, meta) {
 
 module.exports = async function handler(req, res) {
   try {
-    const pokemon = String(req.query?.pokemon || "").toLowerCase().trim();
-    if (!/^[a-z0-9-]{2,50}$/.test(pokemon)) return res.status(400).json({ ok: false, error: "Invalid Pokémon English slug" });
+    const pokemon = String(req.query?.pokemon || "").toLowerCase().trim().replace(/’/g, "'").replace(/\s+/g, "");
+    if (!/^[a-z0-9.'-]{2,50}$/.test(pokemon) || pokemon.includes("..")) return res.status(400).json({ ok: false, error: "Invalid Pokémon English slug" });
     const source = `https://www.serebii.net/pokedex-champions/${pokemon}/`;
     const html = await fetchText(source);
     const meta = await getMoveMeta();

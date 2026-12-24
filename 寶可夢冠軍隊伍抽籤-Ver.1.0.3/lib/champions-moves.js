@@ -136,20 +136,15 @@ function extractMoves(html, meta) {
   return best;
 }
 
-module.exports = async function handler(req, res) {
-  try {
-    const pokemon = String(req.query?.pokemon || "").toLowerCase().trim();
-    if (!/^[a-z0-9-]{2,50}$/.test(pokemon)) return res.status(400).json({ ok: false, error: "Invalid Pokémon English slug" });
-    const source = `https://www.serebii.net/pokedex-champions/${pokemon}/`;
-    const html = await fetchText(source);
-    const meta = await getMoveMeta();
-    const found = extractMoves(html, meta);
-    if (!found) throw new Error(`Serebii 找不到 ${pokemon} 的 Standard Moves 區段`);
-    if (!found.size) throw new Error(`Serebii 招式表沒有可解析的招式：${pokemon}`);
-    const moves = [...found.values()].map((m) => { const names = meta.names.get(m.slug) || {}; return { ...m, name: names.zh || m.englishName, ja: names.ja || m.englishName, en: names.en || m.englishName }; });
-    res.setHeader("Cache-Control", "s-maxage=3600, stale-while-revalidate=3600");
-    return res.status(200).json({ ok: true, pokemon, source, count: moves.length, moves });
-  } catch (error) {
-    return res.status(502).json({ ok: false, error: error?.message || "招式資料讀取失敗" });
-  }
-};
+export async function loadChampionsMoves(name) {
+  const pokemon = String(name || "").toLowerCase().trim().replace(/’/g, "'").replace(/\s+/g, "");
+  if (!/^[a-z0-9.'-]{2,50}$/.test(pokemon) || pokemon.includes("..")) throw new Error("Invalid Pokémon English slug");
+  const source = `https://www.serebii.net/pokedex-champions/${pokemon}/`;
+  const html = await fetchText(source);
+  const meta = await getMoveMeta();
+  const found = extractMoves(html, meta);
+  if (!found) throw new Error(`Serebii 找不到 ${pokemon} 的 Standard Moves 區段`);
+  if (!found.size) throw new Error(`Serebii 招式表沒有可解析的招式：${pokemon}`);
+  const moves = [...found.values()].map((m) => { const names = meta.names.get(m.slug) || {}; return { ...m, name: names.zh || m.englishName, ja: names.ja || m.englishName, en: names.en || m.englishName }; });
+  return { ok: true, pokemon, source, count: moves.length, moves };
+}

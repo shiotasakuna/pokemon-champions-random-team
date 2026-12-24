@@ -321,8 +321,8 @@ try {
       if ($Path -eq "/api/champions-moves") {
         $Res.ContentType = "application/json; charset=utf-8"
         $Res.AddHeader("Cache-Control", "public, max-age=21600, stale-while-revalidate=86400")
-        $Pokemon = ($Req.QueryString["pokemon"] -as [string]).Trim().ToLowerInvariant()
-        if (-not $Pokemon -or $Pokemon -notmatch '^[a-z0-9-]{2,50}$') {
+        $Pokemon = ($Req.QueryString["pokemon"] -as [string]).Trim().ToLowerInvariant().Replace([string][char]0x2019, "'") -replace '\s+', ''
+        if (-not $Pokemon -or $Pokemon -notmatch '^[a-z0-9.''-]{2,50}$' -or $Pokemon.Contains('..')) {
           $Res.StatusCode = 400
           $bytes = [System.Text.Encoding]::UTF8.GetBytes('{"ok":false,"error":"Invalid Pokémon English slug"}')
         } else {
