@@ -175,7 +175,7 @@
     if (moveCache.has(entry.key)) return moveCache.get(entry.key);
     const task = (async () => {
       // v：更新版本時換新數字，避免讀到舊版快取的（不完整）招式資料
-      const params = new URLSearchParams({ pokemon: entry.en_name || "", v: "1.0.3b" });
+      const params = new URLSearchParams({ pokemon: entry.en_name || "", v: "1.0.3c" });
       let lastError;
       // 網路或來源網站偶爾失敗時自動重試，避免因此少抽招式
       for (let attempt = 0; attempt < 3; attempt++) {

@@ -327,7 +327,9 @@ try {
           $bytes = [System.Text.Encoding]::UTF8.GetBytes('{"ok":false,"error":"Invalid Pokémon English slug"}')
         } else {
           try {
-            $source = "https://www.serebii.net/pokedex-champions/$Pokemon/"
+            $SerebiiSlugs = @{ "farfetchd" = "farfetch'd"; "sirfetchd" = "sirfetch'd"; "mr-mime" = "mr.mime"; "mr-rime" = "mr.rime" }
+            $SourceName = if ($SerebiiSlugs.ContainsKey($Pokemon)) { $SerebiiSlugs[$Pokemon] } else { $Pokemon }
+            $source = "https://www.serebii.net/pokedex-champions/$SourceName/"
             $html = Fetch-Utf8Text $source
             $starts = [regex]::Matches($html, 'Standard Moves', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
             if ($starts.Count -eq 0) { throw "Serebii 找不到 $Pokemon 的 Standard Moves 區段" }

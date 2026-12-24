@@ -85,6 +85,8 @@ function serebiiCategory(row) {
 
 
 
+// 圖鑑英文代號與 Serebii 網址寫法不同者
+const SEREBII_SLUGS = { farfetchd: "farfetch'd", sirfetchd: "sirfetch'd", "mr-mime": "mr.mime", "mr-rime": "mr.rime" };
 const END_MARKERS = /Egg Moves|Base Stats|Mega Evolution Moves/i;
 const TYPE_IN_WINDOW = /(?:alt|title)=["'][^"']*?\b(Normal|Fire|Water|Electric|Grass|Ice|Fighting|Poison|Ground|Flying|Psychic|Bug|Rock|Ghost|Dragon|Dark|Steel|Fairy)-type\b[^"']*["']|\/type\/(normal|fire|water|electric|grass|ice|fighting|poison|ground|flying|psychic|bug|rock|ghost|dragon|dark|steel|fairy)\.(?:gif|png)/i;
 const MOVE_LINK = /<a\b[^>]*href=["'][^"']*attackdex-champions\/([^"'/?#]+)\.shtml?[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi;
@@ -140,7 +142,7 @@ module.exports = async function handler(req, res) {
   try {
     const pokemon = String(req.query?.pokemon || "").toLowerCase().trim().replace(/’/g, "'").replace(/\s+/g, "");
     if (!/^[a-z0-9.'-]{2,50}$/.test(pokemon) || pokemon.includes("..")) return res.status(400).json({ ok: false, error: "Invalid Pokémon English slug" });
-    const source = `https://www.serebii.net/pokedex-champions/${pokemon}/`;
+    const source = `https://www.serebii.net/pokedex-champions/${SEREBII_SLUGS[pokemon] || pokemon}/`;
     const html = await fetchText(source);
     const meta = await getMoveMeta();
     const found = extractMoves(html, meta);
